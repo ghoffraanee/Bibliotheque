@@ -52,7 +52,7 @@ public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
     try {
         System.out.println("=== TENTATIVE DE CONNEXION ===");
         System.out.println("Email: " + request.getEmail());
-        System.out.println("Admin: " + request.isAdmin());
+  
         
         Adherent adherent = adherentService.findByEmail(request.getEmail())
                 .orElseThrow(() -> {

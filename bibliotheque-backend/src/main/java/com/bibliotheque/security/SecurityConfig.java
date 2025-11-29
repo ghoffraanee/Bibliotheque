@@ -35,6 +35,11 @@ public class SecurityConfig {
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/adherents").hasRole("ADMIN")
                 .requestMatchers("/api/emprunts").hasRole("ADMIN")
+                .requestMatchers("/swagger-ui.html","/swagger-ui/**",
+                "/v3/api-docs/**",
+                "/api-docs/**",
+                "/webjars/**"
+            ).permitAll()
                 .anyRequest().authenticated()
             )
             .authenticationProvider(authenticationProvider())

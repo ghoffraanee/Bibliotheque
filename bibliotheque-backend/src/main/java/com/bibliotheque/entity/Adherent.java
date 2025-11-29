@@ -21,6 +21,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Entity
@@ -33,10 +34,12 @@ public class Adherent implements UserDetails{
     private Long id;
     
     @NotBlank(message = "Le nom est obligatoire")
+    @Size(min = 2, max = 50)
     @Column(nullable = false)
     private String nom;
     
     @NotBlank(message = "Le prénom est obligatoire")
+    @Size(min = 2, max = 50)
     @Column(nullable = false)
     private String prenom;
     

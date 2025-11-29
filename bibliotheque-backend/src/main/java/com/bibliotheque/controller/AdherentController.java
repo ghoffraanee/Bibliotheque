@@ -4,6 +4,8 @@ import com.bibliotheque.dto.AdherentDTO;
 import com.bibliotheque.dto.UpdateAdherentRequest;
 import com.bibliotheque.entity.Adherent;
 import com.bibliotheque.service.AdherentService;
+
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -55,7 +57,7 @@ public class AdherentController {
     }
      // AJOUT: Endpoint pour mettre à jour un adhérent
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateAdherent(@PathVariable Long id, @RequestBody UpdateAdherentRequest request) {
+    public ResponseEntity<?> updateAdherent(@PathVariable Long id,@Valid @RequestBody UpdateAdherentRequest request) {
         try {
             Adherent updatedAdherent = adherentService.updateAdherent(id, request);
             return ResponseEntity.ok(updatedAdherent);
